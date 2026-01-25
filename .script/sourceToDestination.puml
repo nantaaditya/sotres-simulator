@@ -1,0 +1,18 @@
+@startuml
+
+autonumber
+title "SOURCE" initiated
+
+SOURCE -> IsoBridgeRouter: send request message
+alt message is request
+  IsoBridgeRouter -> IsoBridgeRouter: put to "sourceToDestination" queue
+  IsoBridgeRouter -> DestinationSource: send request message
+  DestinationSource --> DestinationRequestListener: receive response message
+  DestinationRequestListener -> IsoBridgeRouter: send response from destination
+  alt message is not request
+    IsoBridgeRouter -> IsoBridgeRouter: remove "sourceToDestination"" queue
+    IsoBridgeRouter --> SOURCE: send response
+  end
+end
+
+@enduml

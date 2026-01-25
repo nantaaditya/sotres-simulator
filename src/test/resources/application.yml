@@ -1,0 +1,8 @@
+spring:
+  application.name: sotres-simulator
+
+apps.core:
+  source-host: localhost
+  source-port: 5001
+  destination-port: 5002
+  timeout: 3000

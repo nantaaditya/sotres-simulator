@@ -1,0 +1,8 @@
+spring:
+  application.name: sotres-simulator
+
+apps.core:
+  source-host: ${SOURCE_HOST}
+  source-port: ${SOURCE_PORT}
+  destination-port: ${DESTINATION_PORT}
+  timeout: ${TIMEOUT}

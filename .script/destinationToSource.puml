@@ -1,0 +1,22 @@
+@startuml
+
+autonumber
+title "DESTINATION" initiated
+
+DESTINATION -> DestinationRequestListener: send request message
+DestinationRequestListener -> DestinationRequestListener: check message match matcher
+
+alt match
+  DestinationRequestListener --> DESTINATION: send simulator response directly
+else
+  DestinationRequestListener -> IsoBridgeRouter: send message
+  alt message is request
+    IsoBridgeRouter -> IsoBridgeRouter: put into "destinationToSource" queue
+    IsoBridgeRouter -> SourceChannel: send request message
+    SourceChannel --> IsoBridgeRouter: receive response message
+    IsoBridgeRouter -> IsoBridgeRouter: remove from "destinationToSource" queue
+    IsoBridgeRouter --> DESTINATION: send response message
+  end
+end
+
+@enduml
