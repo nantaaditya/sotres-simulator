@@ -21,6 +21,7 @@ public class MockSourceServer implements ISORequestListener {
         PostChannel channel = new PostChannel(packager);
 
         server = new ISOServer(port, channel, new ThreadPool(5, 20));
+        server.setConfiguration(new org.jpos.core.SimpleConfiguration());
         server.addISORequestListener(this);
 
         Thread t = new Thread(server, "mock-source-server");

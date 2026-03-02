@@ -20,9 +20,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.DirtiesContext;
 
 @SpringBootTest
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@DirtiesContext
 class DestinationToSourceTest {
 
     private MockSourceServer mockSource;
@@ -124,13 +126,13 @@ class DestinationToSourceTest {
         // Destination client connects to YOUR APP
         PostChannel destinationClient =
             new PostChannel("localhost", props.destinationPort(), packager);
-        destinationClient.setTimeout(3000);
+        destinationClient.setTimeout(1000);
         destinationClient.connect();
 
 
         matcherUtil.put("destination", "0800", new MatcherContext(
             false,
-            5_000,
+            2_000,
             Map.of(39, "00")
         ));
 
@@ -144,6 +146,9 @@ class DestinationToSourceTest {
         destinationClient.send(request);
 
         assertThrows(SocketTimeoutException.class, () -> destinationClient.receive());
+
+        // Wait for the simulator response to be sent before disconnecting
+        Thread.sleep(3000);
 
         destinationClient.disconnect();
     }

@@ -47,6 +47,9 @@ public class DestinationRequestListener
             return true;
           } else {
             Thread.sleep(matcherContext.delayInMillis());
+            if (destinationSource instanceof ISOChannel channel && !channel.isConnected()) {
+              log.warn("#Destination - destination source is not connected, attempting to send anyway or skip");
+            }
             destinationSource.send(matcherUtil.overwriteResponseLocally(request, matcherContext));
           }
           return true;

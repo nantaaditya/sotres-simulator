@@ -55,9 +55,6 @@ public class IsoBridgeRouter implements DisposableBean {
     new Thread(() -> {
       while (running) {
         try {
-          if (!sourceChannel.isConnected()) {
-            sourceChannel.connect();
-          }
 
           if (sourceChannel.isConnected()) {
             ISOMsg msg = sourceChannel.receive();
